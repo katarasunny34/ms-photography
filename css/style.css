@@ -1,0 +1,57 @@
+
+        /* Custom Editorial Utilities */
+        body {
+            background-color: #FAF9F6;
+            color: #1E1E1E;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Sticky Nav Transition */
+        .nav-scrolled {
+            background-color: rgba(250, 249, 246, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        .nav-scrolled .nav-link {
+            color: #1E1E1E;
+        }
+        .nav-scrolled .nav-brand-text {
+            color: #1E1E1E;
+        }
+        .nav-scrolled .mobile-btn {
+            color: #1E1E1E;
+        }
+        /* Active Tab Styling */
+        .tab-btn.active {
+            color: #9B2C2C;
+            border-bottom: 2px solid #9B2C2C;
+        }
+        /* Filter Button Active */
+        .filter-btn.active {
+            background-color: #9B2C2C;
+            color: #FAF9F6;
+            border-color: #9B2C2C;
+        }
+        /* Custom Checkbox */
+        .custom-checkbox:checked {
+            background-color: #9B2C2C;
+            border-color: #9B2C2C;
+        }
+        /* Lightbox Animation */
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .lightbox-anim {
+            animation: zoomIn 0.25s ease-out forwards;
+        }

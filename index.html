@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Photography Dungarpur | Freezing Memories</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF9F6',
+                        charcoal: '#1E1E1E',
+                        crimson: '#9B2C2C',
+                        gold: '#C5A059',
+                        'gold-light': '#E2CFA2',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-crimson selection:text-white">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Brand Logo (Inspired by MS red/gold serif emblem) -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center border border-gold/50 transition-transform duration-300 group-hover:scale-105">
+                    <span class="font-serif font-bold text-lg tracking-tighter text-crimson leading-none">M<span class="text-gold">S</span></span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="nav-brand-text font-serif text-lg sm:text-xl font-semibold tracking-wide text-white transition-colors duration-300">MS Photography</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-gold font-medium">Dungarpur</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-7">
+                <a href="#home" class="nav-link text-sm font-medium text-white hover:text-gold transition-colors tracking-wide">Home</a>
+                <a href="#about" class="nav-link text-sm font-medium text-white hover:text-gold transition-colors tracking-wide">About</a>
+                <a href="#about" onclick="switchTab('gear')" class="nav-link text-sm font-medium text-white hover:text-gold transition-colors tracking-wide">Gear</a>
+                <a href="#services" class="nav-link text-sm font-medium text-white hover:text-gold transition-colors tracking-wide">Services</a>
+                <a href="#stories" class="nav-link text-sm font-medium text-white hover:text-gold transition-colors tracking-wide">Stories</a>
+                <a href="#booking" class="px-5 py-2.5 rounded-full bg-crimson text-white text-xs uppercase tracking-widest font-medium hover:bg-red-900 transition-all shadow-md hover:shadow-lg">Book Your Date</a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Open menu" class="mobile-btn md:hidden text-white p-2 focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-gold/30 shadow-xl absolute top-full left-0 right-0 px-6 py-6 space-y-4">
+            <a href="#home" class="mobile-nav-link block text-charcoal font-medium hover:text-crimson py-1">Home</a>
+            <a href="#about" class="mobile-nav-link block text-charcoal font-medium hover:text-crimson py-1">About</a>
+            <a href="#about" onclick="switchTab('gear')" class="mobile-nav-link block text-charcoal font-medium hover:text-crimson py-1">Our Gear</a>
+            <a href="#services" class="mobile-nav-link block text-charcoal font-medium hover:text-crimson py-1">Services</a>
+            <a href="#stories" class="mobile-nav-link block text-charcoal font-medium hover:text-crimson py-1">Stories & Gallery</a>
+            <a href="#booking" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-full bg-crimson text-white text-xs uppercase tracking-widest font-medium mt-2">Book Your Date</a>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1920&q=85" 
+                 alt="Royal Indian Wedding Couple" 
+                 class="w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite]"
+                 onerror="this.src='https://placehold.co/1920x1080/1E1E1E/C5A059?text=MS+Photography+Dungarpur'">
+            <!-- Editorial Dark Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/75"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-20">
+            <p class="inline-block text-gold-light uppercase tracking-[0.35em] text-xs sm:text-sm font-medium mb-4 border-b border-gold/50 pb-2">
+                Dungarpur, Rajasthan • Est. Fine Art & Wedding Cinema
+            </p>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl text-white font-semibold leading-tight mb-6 drop-shadow-lg">
+                Freezing Memories <br class="hidden sm:block">
+                <span class="italic font-normal text-gold-light">That Last Forever</span>
+            </h1>
+            <p class="text-ivory/90 text-sm sm:text-lg max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                Dungarpur's premier Wedding Photography, Videography &amp; Aerial Drone studio. Capturing the royal heritage, vibrant Haldi rituals, and timeless emotions of Rajasthan with cinematic artistry.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#stories" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-charcoal font-medium text-xs uppercase tracking-[0.2em] hover:bg-gold-light transition-all shadow-lg">
+                    Explore Stories
+                </a>
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent border border-white/80 text-white font-medium text-xs uppercase tracking-[0.2em] hover:bg-white hover:text-charcoal transition-all">
+                    Book Your Date
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#stats" aria-label="Scroll down" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/75 hover:text-gold transition-colors animate-bounce">
+            <i class="fa-solid fa-chevron-down text-xl"></i>
+        </a>
+    </section>
+
+    <!-- ==================== 2. QUICK STATS BAR ==================== -->
+    <section id="stats" class="relative z-20 -mt-12 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-2xl shadow-xl border border-gold/25 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-gold/20">
+            <div class="p-6 sm:p-8 text-center">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-crimson">324+</p>
+                <p class="text-xs uppercase tracking-widest text-charcoal/70 mt-2 font-medium">Posts &amp; Stories</p>
+            </div>
+            <div class="p-6 sm:p-8 text-center">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-crimson">2,481+</p>
+                <p class="text-xs uppercase tracking-widest text-charcoal/70 mt-2 font-medium">Instagram Family</p>
+            </div>
+            <div class="p-6 sm:p-8 text-center">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-gold">Multi-Cam</p>
+                <p class="text-xs uppercase tracking-widest text-charcoal/70 mt-2 font-medium">&amp; Drone Crew</p>
+            </div>
+            <div class="p-6 sm:p-8 text-center">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">2026 &amp; 2027</p>
+                <p class="text-xs uppercase tracking-widest text-crimson mt-2 font-semibold">Bookings Open</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT & OUR STYLE (INTERACTIVE TABS) ==================== -->
+    <section id="about" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 fade-in-up">
+            <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Editorial Storytelling</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-semibold mt-3">The Art Behind <span class="italic text-crimson">MS Photography</span></h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-5"></div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-8 border-b border-gold/25 mb-12 fade-in-up">
+            <button onclick="switchTab('story')" id="tab-btn-story" class="tab-btn active px-4 py-3 text-sm sm:text-base font-serif font-medium tracking-wide text-charcoal/70 hover:text-crimson transition-colors">
+                Our Story
+            </button>
+            <button onclick="switchTab('style')" id="tab-btn-style" class="tab-btn px-4 py-3 text-sm sm:text-base font-serif font-medium tracking-wide text-charcoal/70 hover:text-crimson transition-colors">
+                Our Style
+            </button>
+            <button onclick="switchTab('why')" id="tab-btn-why" class="tab-btn px-4 py-3 text-sm sm:text-base font-serif font-medium tracking-wide text-charcoal/70 hover:text-crimson transition-colors">
+                Why Choose Us
+            </button>
+            <button onclick="switchTab('gear')" id="tab-btn-gear" class="tab-btn px-4 py-3 text-sm sm:text-base font-serif font-medium tracking-wide text-charcoal/70 hover:text-crimson transition-colors">
+                Our Gear
+            </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="fade-in-up">
+            <!-- Panel 1: Our Story -->
+            <div id="tab-story" class="tab-panel grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Indian Wedding Portrait" 
+                             class="w-full h-[420px] sm:h-[500px] object-cover"
+                             onerror="this.src='https://placehold.co/800x500/FAF9F6/9B2C2C?text=Our+Story'">
+                    </div>
+                    <div class="absolute -bottom-5 -right-5 bg-white p-5 rounded-xl shadow-lg border border-gold/30 hidden sm:block">
+                        <p class="font-editorial italic text-xl text-crimson">"Freezing Memories"</p>
+                        <p class="text-[11px] uppercase tracking-widest text-charcoal/60 mt-1">Managed by @mr_sonu_06_</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="font-serif text-3xl text-charcoal font-semibold">Crafted with Heart in Dungarpur, Rajasthan</h3>
+                    <p class="text-charcoal/80 leading-relaxed font-light">
+                        At <strong class="font-semibold text-charcoal">MS Photography</strong>, we believe every wedding is a living tapestry of laughter, rituals, and unscripted love. Rooted in the vibrant culture of Dungarpur, Rajasthan, our team—managed by <a href="https://www.instagram.com/mr_sonu_06_/" target="_blank" rel="noopener" class="text-crimson font-medium hover:underline">@mr_sonu_06_</a>—is dedicated to preserving your most cherished milestones.
+                    </p>
+                    <p class="text-charcoal/80 leading-relaxed font-light">
+                        From intimate Haldi mornings and grand Rajasthani Baaraat processions to breathtaking aerial drone sequences and milestone car deliveries, we bring technical excellence and warm hospitality to every frame we capture.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <a href="https://www.instagram.com/ms_photography_dungarpur/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-crimson text-crimson text-xs uppercase tracking-widest font-medium hover:bg-crimson hover:text-white transition-all">
+                            <i class="fa-brands fa-instagram text-base"></i> @ms_photography_dungarpur
+                        </a>
+                        <a href="https://www.youtube.com/@Sureshroat-61" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-charcoal/30 text-charcoal text-xs uppercase tracking-widest font-medium hover:border-gold hover:text-gold transition-all">
+                            <i class="fa-brands fa-youtube text-base text-red-600"></i> Watch Films
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Our Style -->
+            <div id="tab-style" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div class="space-y-6 order-2 lg:order-1">
+                    <h3 class="font-serif text-3xl text-charcoal font-semibold">Editorial Elegance Meets Authentic Emotion</h3>
+                    <p class="text-charcoal/80 leading-relaxed font-light">
+                        Inspired by timeless magazine storytelling, our approach blends <strong class="font-semibold text-charcoal">candid documentary moments</strong> with <strong class="font-semibold text-charcoal">classic royal portraiture</strong>. We stay unobtrusive during emotional rituals while guiding couples effortlessly for magazine-worthy portraits.
+                    </p>
+                    <ul class="space-y-4 pt-2">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-sparkles text-gold mt-1"></i>
+                            <span class="text-charcoal/80 font-light"><strong class="font-medium text-charcoal">True-to-Life Colors:</strong> Rich reds, warm golds, and natural skin tones that never go out of style.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-film text-gold mt-1"></i>
+                            <span class="text-charcoal/80 font-light"><strong class="font-medium text-charcoal">Cinematic Pacing:</strong> Wedding films graded with theatrical color and custom sound design.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-heart text-gold mt-1"></i>
+                            <span class="text-charcoal/80 font-light"><strong class="font-medium text-charcoal">Family-First Focus:</strong> Equal care for candid couple chemistry and cherished family traditions.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-white order-1 lg:order-2">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" 
+                         alt="Candid Wedding Style" 
+                         class="w-full h-[420px] sm:h-[500px] object-cover"
+                         onerror="this.src='https://placehold.co/800x500/FAF9F6/9B2C2C?text=Our+Style'">
+                </div>
+            </div>
+
+            <!-- Panel 3: Why Choose Us -->
+            <div id="tab-why" class="tab-panel hidden grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gold/20 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-crimson/10 flex items-center justify-center text-crimson mb-6">
+                        <i class="fa-solid fa-users text-2xl"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-semibold mb-3">Dedicated Multi-Cam Crew</h4>
+                    <p class="text-charcoal/75 text-sm leading-relaxed font-light">Parallel events? We deploy separate photography, videography, and drone teams so not a single ritual is ever missed.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gold/20 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-gold/15 flex items-center justify-center text-gold mb-6">
+                        <i class="fa-solid fa-book-open text-2xl"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-semibold mb-3">Heirloom Custom Albums</h4>
+                    <p class="text-charcoal/75 text-sm leading-relaxed font-light">Thick lay-flat luxury wedding albums designed in-house with editorial layouts you will treasure for generations.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gold/20 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-crimson/10 flex items-center justify-center text-crimson mb-6">
+                        <i class="fa-solid fa-location-dot text-2xl"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-semibold mb-3">Local Expertise &amp; Reliability</h4>
+                    <p class="text-charcoal/75 text-sm leading-relaxed font-light">Based in Dungarpur with deep knowledge of Rajasthan's venues, lighting conditions, and traditional wedding timelines.</p>
+                </div>
+            </div>
+
+            <!-- Panel 4: Our Gear -->
+            <div id="tab-gear" class="tab-panel hidden">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Flagship Equipment for Unmatched Clarity</h3>
+                    <p class="text-charcoal/75 text-sm mt-2 font-light">We invest in industry-leading cameras and aerial drones to deliver crisp 4K cinema and tack-sharp portraits in any lighting.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Gear Card 1: DJI Air 2S -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gold/25 group hover:shadow-xl transition-all">
+                        <div class="h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?auto=format&fit=crop&w=600&q=80" alt="DJI Air 2S Drone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 text-center">
+                            <i class="fa-solid fa-helicopter text-gold text-xl mb-2"></i>
+                            <h4 class="font-serif text-lg font-semibold text-charcoal">DJI Air 2S Drone</h4>
+                            <p class="text-xs text-charcoal/70 mt-2 font-light">1-inch CMOS sensor capturing 5.4K aerial venue sweeps &amp; grand Baaraat top-shots.</p>
+                        </div>
+                    </div>
+                    <!-- Gear Card 2: Sony -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gold/25 group hover:shadow-xl transition-all">
+                        <div class="h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" alt="Sony Alpha Cinema" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 text-center">
+                            <i class="fa-solid fa-video text-crimson text-xl mb-2"></i>
+                            <h4 class="font-serif text-lg font-semibold text-charcoal">Sony Mirrorless</h4>
+                            <p class="text-xs text-charcoal/70 mt-2 font-light">Exceptional low-light autofocus for smooth 4K candid wedding cinematography.</p>
+                        </div>
+                    </div>
+                    <!-- Gear Card 3: Nikon Z5 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gold/25 group hover:shadow-xl transition-all">
+                        <div class="h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80" alt="Nikon Z5 Full-Frame" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 text-center">
+                            <i class="fa-solid fa-camera text-gold text-xl mb-2"></i>
+                            <h4 class="font-serif text-lg font-semibold text-charcoal">Nikon Z5</h4>
+                            <p class="text-xs text-charcoal/70 mt-2 font-light">Full-frame dynamic range ideal for rich bridal portraits and editorial wedding frames.</p>
+                        </div>
+                    </div>
+                    <!-- Gear Card 4: Canon -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gold/25 group hover:shadow-xl transition-all">
+                        <div class="h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=600&q=80" alt="Canon Photography" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 text-center">
+                            <i class="fa-solid fa-camera-retro text-crimson text-xl mb-2"></i>
+                            <h4 class="font-serif text-lg font-semibold text-charcoal">Canon Pro System</h4>
+                            <p class="text-xs text-charcoal/70 mt-2 font-light">Renowned warm skin tones and fast reliability for traditional rituals and events.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 bg-white border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">What We Offer</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-semibold mt-3">Our Signature Services</h2>
+                <div class="w-20 h-0.5 bg-gold mx-auto mt-5"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in-up">
+                <!-- Service 1 -->
+                <div class="p-8 rounded-2xl bg-ivory border border-gold/20 hover:border-crimson/50 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center mb-6 group-hover:bg-crimson group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-camera text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Candid &amp; Traditional Photography</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">A seamless blend of unscripted emotional candids and crisp traditional coverage of every guest and ritual.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-8 rounded-2xl bg-ivory border border-gold/20 hover:border-crimson/50 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center mb-6 group-hover:bg-crimson group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-clapperboard text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Videography &amp; Wedding Cinema</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">Story-driven wedding highlight reels, teasers, and full-length traditional videos crafted with Sony 4K cinema gear.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-8 rounded-2xl bg-ivory border border-gold/20 hover:border-crimson/50 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-paper-plane text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Aerial Drone Shots (DJI Air 2S)</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">Breathtaking bird's-eye perspectives of Dungarpur venues, grand Baaraat processions, and open-air mandaps.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="p-8 rounded-2xl bg-ivory border border-gold/20 hover:border-crimson/50 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-book-bookmark text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Handcrafted Photo Albums</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">Luxury custom-designed wedding albums with velvet/leatherette covers and archival lay-flat pages.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="p-8 rounded-2xl bg-ivory border border-gold/20 hover:border-crimson/50 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center mb-6 group-hover:bg-crimson group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-sun text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Pre-Wedding &amp; Haldi Coverage</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">Sun-drenched romantic pre-wedding shoots and vibrant, high-energy Haldi, Mehndi, and Sangeet coverage.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="p-8 rounded-2xl bg-ivory border border-gold/20 hover:border-crimson/50 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-car-side text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Car Delivery &amp; Special Events</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">Cinematic showroom unveilings, luxury car delivery reels, anniversaries, and family milestone celebrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. WEDDING STORIES / PORTFOLIO GALLERY ==================== -->
+    <section id="stories" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10 fade-in-up">
+            <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Selected Works</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-semibold mt-3">Wedding Stories &amp; Portfolio</h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-5"></div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12 fade-in-up">
+            <button onclick="filterGallery('all', this)" class="filter-btn active px-5 py-2 rounded-full border border-gold/40 text-xs uppercase tracking-widest font-medium text-charcoal transition-all">All</button>
+            <button onclick="filterGallery('weddings', this)" class="filter-btn px-5 py-2 rounded-full border border-gold/40 text-xs uppercase tracking-widest font-medium text-charcoal hover:border-crimson transition-all">Weddings</button>
+            <button onclick="filterGallery('haldi', this)" class="filter-btn px-5 py-2 rounded-full border border-gold/40 text-xs uppercase tracking-widest font-medium text-charcoal hover:border-crimson transition-all">Haldi</button>
+            <button onclick="filterGallery('drone', this)" class="filter-btn px-5 py-2 rounded-full border border-gold/40 text-xs uppercase tracking-widest font-medium text-charcoal hover:border-crimson transition-all">Drone</button>
+            <button onclick="filterGallery('car', this)" class="filter-btn px-5 py-2 rounded-full border border-gold/40 text-xs uppercase tracking-widest font-medium text-charcoal hover:border-crimson transition-all">Car Delivery</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 fade-in-up">
+            <!-- Story 1: Sunil & Manisha -->
+            <div class="gallery-item group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition-all"
+                 data-category="weddings"
+                 onclick="openLightbox('https://res.cloudinary.com/b2iabpcu/image/upload/v1797962169/sunil_manisha.png', 'Sunil &amp; Manisha', 'Royal Wedding Story • Dungarpur, Rajasthan')">
+                <div class="relative h-80 overflow-hidden">
+                    <img src="https://res.cloudinary.com/b2iabpcu/image/upload/v1797962169/sunil_manisha.png" alt="Sunil & Manisha Wedding" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-light font-medium">Featured Couple</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-1">Sunil &amp; Manisha</h3>
+                        <p class="text-xs text-ivory/80 font-light mt-0.5">Wedding Photography &amp; Cinema</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story 2: Livani & Pradeep -->
+            <div class="gallery-item group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition-all"
+                 data-category="weddings"
+                 onclick="openLightbox('https://res.cloudinary.com/b2iabpcu/image/upload/v1797962168/livani_pradeep.png', 'Livani &amp; Pradeep', 'Fall in Love • Candid Wedding Story')">
+                <div class="relative h-80 overflow-hidden">
+                    <img src="https://res.cloudinary.com/b2iabpcu/image/upload/v1797962168/livani_pradeep.png" alt="Livani & Pradeep Wedding" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-light font-medium">Featured Couple</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-1">Livani &amp; Pradeep</h3>
+                        <p class="text-xs text-ivory/80 font-light mt-0.5">Fall in Love • Traditional &amp; Candid</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story 3: Heena & Ishwer -->
+            <div class="gallery-item group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition-all"
+                 data-category="weddings"
+                 onclick="openLightbox('https://res.cloudinary.com/b2iabpcu/image/upload/v1797962168/heena_ishwer.png', 'Heena &amp; Ishwer', 'The Beginning of Forever • Groom &amp; Bride Portraits')">
+                <div class="relative h-80 overflow-hidden">
+                    <img src="https://res.cloudinary.com/b2iabpcu/image/upload/v1797962168/heena_ishwer.png" alt="Heena & Ishwer Wedding" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-light font-medium">Featured Couple</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-1">Heena &amp; Ishwer</h3>
+                        <p class="text-xs text-ivory/80 font-light mt-0.5">The Beginning of Forever</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Haldi Ceremony -->
+            <div class="gallery-item group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition-all"
+                 data-category="haldi"
+                 onclick="openLightbox('https://res.cloudinary.com/b2iabpcu/image/upload/v1797962166/haldi_ceremony.png', 'Vibrant Haldi Rituals', 'Yellow hues, marigolds, and joyful blessings')">
+                <div class="relative h-80 overflow-hidden">
+                    <img src="https://res.cloudinary.com/b2iabpcu/image/upload/v1797962166/haldi_ceremony.png" alt="Indian Haldi Ceremony" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-light font-medium">Haldi Ceremony</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-1">Golden Rituals</h3>
+                        <p class="text-xs text-ivory/80 font-light mt-0.5">Haldi &amp; Pre-Wedding Celebrations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drone Aerial Shot -->
+            <div class="gallery-item group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition-all"
+                 data-category="drone"
+                 onclick="openLightbox('https://res.cloudinary.com/b2iabpcu/image/upload/v1797962167/drone_shoot.png', 'DJI Air 2S Aerial Cinema', 'Grand bird’s-eye sweeps of Rajasthan wedding venues')">
+                <div class="relative h-80 overflow-hidden">
+                    <img src="https://res.cloudinary.com/b2iabpcu/image/upload/v1797962167/drone_shoot.png" alt="Aerial Drone Shot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-light font-medium">Aerial Perspective</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-1">DJI Air 2S Drone</h3>
+                        <p class="text-xs text-ivory/80 font-light mt-0.5">5.4K Venue &amp; Baaraat Coverage</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Delivery Shoot -->
+            <div class="gallery-item group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition-all"
+                 data-category="car"
+                 onclick="openLightbox('https://res.cloudinary.com/b2iabpcu/image/upload/v1797962167/car_delivery.png', 'Car Delivery Unveilings', 'Cinematic showroom reels &amp; milestone shoots')">
+                <div class="relative h-80 overflow-hidden">
+                    <img src="https://res.cloudinary.com/b2iabpcu/image/upload/v1797962167/car_delivery.png" alt="Car Delivery Shoot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-light font-medium">Special Milestones</span>
+                        <h3 class="font-serif text-2xl font-semibold mt-1">Car Delivery Reels</h3>
+                        <p class="text-xs text-ivory/80 font-light mt-0.5">Showroom Unveiling &amp; Photography</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. BOOKING & INQUIRY FORM ==================== -->
+    <section id="booking" class="py-20 bg-white border-t border-gold/20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in-up">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Let's Create Magic</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-semibold mt-3">Book Your Date</h2>
+                <p class="text-charcoal/75 text-sm sm:text-base mt-3 font-light">Now accepting reservations for 2026 &amp; 2027 weddings, pre-weddings, and car deliveries.</p>
+                <div class="w-20 h-0.5 bg-gold mx-auto mt-5"></div>
+            </div>
+
+            <form id="booking-form" class="bg-ivory p-6 sm:p-10 rounded-3xl shadow-xl border border-gold/25 space-y-6 fade-in-up">
+                <!-- Name & Phone -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-2">Full Name *</label>
+                        <input type="text" id="name" required placeholder="e.g., Rahul & Priya" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 focus:outline-none focus:border-crimson text-sm">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-2">Phone / WhatsApp *</label>
+                        <input type="tel" id="phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 focus:outline-none focus:border-crimson text-sm">
+                    </div>
+                </div>
+
+                <!-- Email & City/Venue -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="email" class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-2">Email Address</label>
+                        <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 focus:outline-none focus:border-crimson text-sm">
+                    </div>
+                    <div>
+                        <label for="venue" class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-2">City / Venue *</label>
+                        <input type="text" id="venue" required placeholder="Dungarpur, Rajasthan" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 focus:outline-none focus:border-crimson text-sm">
+                    </div>
+                </div>
+
+                <!-- Event Dates & Guests -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="dates" class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-2">Event Date(s) (2026/2027) *</label>
+                        <input type="text" id="dates" required placeholder="e.g., 22-24 Nov 2026" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 focus:outline-none focus:border-crimson text-sm">
+                    </div>
+                    <div>
+                        <label for="guests" class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-2">Estimated Guests</label>
+                        <input type="number" id="guests" placeholder="e.g., 350" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 focus:outline-none focus:border-crimson text-sm">
+                    </div>
+                </div>
+
+                <!-- Service Checkboxes -->
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-3">Services Required</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-gold/25 cursor-pointer hover:border-crimson transition-colors">
+                            <input type="checkbox" name="services" value="Photography" class="accent-crimson w-4 h-4">
+                            <span class="text-xs font-medium text-charcoal">Photography</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-gold/25 cursor-pointer hover:border-crimson transition-colors">
+                            <input type="checkbox" name="services" value="Videography" class="accent-crimson w-4 h-4">
+                            <span class="text-xs font-medium text-charcoal">Videography</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-gold/25 cursor-pointer hover:border-crimson transition-colors">
+                            <input type="checkbox" name="services" value="Drone Shot" class="accent-crimson w-4 h-4">
+                            <span class="text-xs font-medium text-charcoal">Drone Shot</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-gold/25 cursor-pointer hover:border-crimson transition-colors">
+                            <input type="checkbox" name="services" value="Photo Album" class="accent-crimson w-4 h-4">
+                            <span class="text-xs font-medium text-charcoal">Photo Album</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-gold/25 cursor-pointer hover:border-crimson transition-colors">
+                            <input type="checkbox" name="services" value="Haldi & Rituals" class="accent-crimson w-4 h-4">
+                            <span class="text-xs font-medium text-charcoal">Haldi &amp; Rituals</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-gold/25 cursor-pointer hover:border-crimson transition-colors">
+                            <input type="checkbox" name="services" value="Car Delivery" class="accent-crimson w-4 h-4">
+                            <span class="text-xs font-medium text-charcoal">Car Delivery</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Parallel Events Toggle -->
+                <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-gold/25">
+                    <div>
+                        <p class="text-xs sm:text-sm font-medium text-charcoal">Do you need 2 teams for parallel events?</p>
+                        <p class="text-[11px] text-charcoal/60 font-light">e.g., Bride &amp; Groom side Haldi or Baaraat at the same time.</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="parallel-teams" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-crimson"></div>
+                    </label>
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <label for="message" class="block text-xs uppercase tracking-widest font-medium text-charcoal mb-2">Tell Us About Your Story &amp; Events</label>
+                    <textarea id="message" rows="4" placeholder="Share any special rituals, preferences, or questions..." class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 focus:outline-none focus:border-crimson text-sm resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-4 rounded-full bg-crimson text-white text-xs uppercase tracking-[0.25em] font-semibold hover:bg-red-900 transition-all shadow-lg hover:shadow-xl">
+                    Send Inquiry &amp; Check Availability
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-charcoal text-ivory/90 pt-16 pb-10 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+            <!-- Brand Info -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                        <span class="font-serif font-bold text-base text-crimson">M<span class="text-gold">S</span></span>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl font-semibold text-white">MS Photography</p>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-gold">Freezing Memories</p>
+                    </div>
+                </div>
+                <p class="text-sm text-ivory/70 font-light leading-relaxed max-w-xs">
+                    Dungarpur's premier studio for Wedding Photography, Cinematic Videography, DJI Air 2S Drone Shots &amp; Custom Albums.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-serif text-lg text-gold mb-4">Explore</h4>
+                <ul class="space-y-2.5 text-sm font-light text-ivory/80">
+                    <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                    <li><a href="#about" class="hover:text-gold transition-colors">About &amp; Our Gear</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+                    <li><a href="#stories" class="hover:text-gold transition-colors">Wedding Stories</a></li>
+                    <li><a href="#booking" class="hover:text-gold transition-colors">Book Your Date</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect -->
+            <div>
+                <h4 class="font-serif text-lg text-gold mb-4">Connect With Us</h4>
+                <ul class="space-y-3 text-sm font-light text-ivory/80">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-gold text-lg w-5"></i>
+                        <a href="https://www.instagram.com/ms_photography_dungarpur/" target="_blank" rel="noopener" class="hover:text-gold transition-colors">@ms_photography_dungarpur</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-user-tie text-gold text-base w-5"></i>
+                        <a href="https://www.instagram.com/mr_sonu_06_/" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Managed by @mr_sonu_06_</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-brands fa-youtube text-gold text-lg w-5"></i>
+                        <a href="https://www.youtube.com/@Sureshroat-61" target="_blank" rel="noopener" class="hover:text-gold transition-colors">YouTube: @Sureshroat-61</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-location-dot text-gold text-base w-5"></i>
+                        <span>Dungarpur, Rajasthan, India</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 text-center text-xs text-ivory/50 font-light">
+            &copy; <span id="year">2026</span> MS Photography Dungarpur. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/911234567890?text=Hi%20MS%20Photography%20Dungarpur!%20I%20would%20like%20to%20inquire%20about%20a%20booking." 
+       target="_blank" 
+       rel="noopener" 
+       aria-label="Chat on WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <button aria-label="Close lightbox" onclick="closeLightbox(event, true)" class="absolute top-6 right-6 text-white/80 hover:text-gold text-3xl transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="lightbox-anim max-w-4xl w-full text-center">
+            <img id="lightbox-img" src="" alt="Gallery preview" class="max-h-[78vh] w-auto mx-auto rounded-xl shadow-2xl border-2 border-gold/40">
+            <h3 id="lightbox-title" class="font-serif text-2xl sm:text-3xl text-white mt-5"></h3>
+            <p id="lightbox-caption" class="text-sm text-gold-light font-light mt-1"></p>
+        </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION TOAST / MODAL ==================== -->
+    <div id="toast-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl border border-gold/30 lightbox-anim">
+            <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-check text-3xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">Inquiry Received!</h3>
+            <p class="text-sm text-charcoal/75 font-light leading-relaxed mb-6">
+                Thank you for reaching out to <strong class="font-medium text-crimson">MS Photography Dungarpur</strong>. Our team (<span class="font-medium">@mr_sonu_06_</span>) will review your dates and connect with you shortly.
+            </p>
+            <button onclick="document.getElementById('toast-modal').classList.add('hidden')" class="px-8 py-3 rounded-full bg-crimson text-white text-xs uppercase tracking-widest font-medium hover:bg-red-900 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="/js/main.js" defer></script>
+    <script src="/js/navigation.js" defer></script>
+    <script src="/js/gallery.js" defer></script>
+    <script src="/js/booking.js" defer></script>
+
+</body>
+</html>
